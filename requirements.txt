@@ -1,3 +1,2 @@
-github-backup==0.68.0 \
-    --hash=sha256:1bf67a59c72814d30c49f30a2492c24d14509313bf21a8992c3824b2559bc547 \
-    --hash=sha256:4339eb71fe9d67ae2e0ac943b96ea2c3a65adda57e6ed9397cedfb4f612af11e
+github-backup==0.69.1 \
+    --hash=sha256:bdb47b6055c98b26c6ef9412c2e585d9cf08ce9e2d538e76d7314820cc7f190b
