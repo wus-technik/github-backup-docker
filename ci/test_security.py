@@ -205,6 +205,17 @@ class SecurityTests(unittest.TestCase):
         self.assertTrue((self.root / "20200101-000000/example").exists())
         self.assertEqual(json.loads((self.root / "20200101-000000/.status/User_example.json").read_text())["state"], "failure")
 
+    def test_skipped_release_asset_is_warning(self):
+        supervisor = self.supervisor()
+        def run(command, handle):
+            output = next(part.split("=", 1)[1] for part in command if part.startswith("--output-directory="))
+            Path(output).mkdir(parents=True)
+            supervisor.log("Skipping download of asset https://api.github.com/repos/o/r/releases/assets/1 due to HTTPError: Forbidden", handle)
+            return 0
+        with patch.object(supervisor, "run", side_effect=run), patch.object(supervisor, "notify") as notify:
+            self.assertFalse(supervisor.backup("User", "example", "20200101-000000"))
+            self.assertEqual(notify.call_args.args[0], "warning")
+
     def test_compression_is_restorable_and_private(self):
         supervisor = self.supervisor()
         supervisor.compress = True

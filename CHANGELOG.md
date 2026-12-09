@@ -4,6 +4,9 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+### Fixed
+- A release asset that upstream skips after an HTTP error (`Skipping download of asset ... due to HTTPError`) now marks the run as a warning instead of success, so incomplete snapshots no longer count toward `MAX_BACKUPS`.
+
 ## [1.3.0] - 2026-11-10
 
 ### Security
