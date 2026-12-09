@@ -21,7 +21,8 @@ import uuid
 from urllib.parse import quote
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
-SOFT_FAILURES = ("is unavailable", "repository not accessible", "returned 128")
+# "Skipping download of asset" = upstream swallowed a release asset HTTP error (e.g. 403); data is missing.
+SOFT_FAILURES = ("is unavailable", "repository not accessible", "returned 128", "Skipping download of asset")
 NAME = re.compile(r"[A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?\Z")
 STAMP = re.compile(r"20\d{6}-\d{6}(?:-\d+)?\Z")
 
