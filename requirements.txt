@@ -1,3 +1,4 @@
 # Match the wheel-only installation in the Dockerfile.
-github-backup==0.69.1 \
-    --hash=sha256:bdb47b6055c98b26c6ef9412c2e585d9cf08ce9e2d538e76d7314820cc7f190b
+github-backup==0.69.2 \
+    --hash=sha256:9bf0b55742b25d401980c990589b8c30b1130fe82c093bd048ee7832b5253cab \
+    --hash=sha256:da65d97dc9773fa7fc73cb7c5b0dc5a5c3424242657a19a0921951cdcea21271
